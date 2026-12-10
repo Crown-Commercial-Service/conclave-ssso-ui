@@ -76,16 +76,11 @@ export const environment = {
 
   listPageSize: 10,
   
-  mailDecryptKey:'conclavesimpleemailencrypt',
 
   rollbar: {
-
-    key: 'ROLLBAR',
-
+    key: '%ROLLBAR%',
     enable: true,
-
-    security_log:false
-
+    security_log: false
   },
   cookies_policy: {
     essentialcookies: {

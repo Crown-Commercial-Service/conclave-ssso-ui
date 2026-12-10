@@ -23,13 +23,6 @@ export const environment = {
           contact: 'https://api.gca.gov.uk/contact-service',
           configuration: 'https://api.gca.gov.uk/configuration-service',
           dataMigration: 'https://api.gca.gov.uk/organisation-profile/datamigration',
-        },
-        apiGatewayDisabled: {
-          user: 'https://prod.ppg-sso-service.gca.gov.uk/user-profile',
-          organisation: 'https://prod.ppg-sso-service.gca.gov.uk/organisation-profile',
-          contact: 'https://prod.ppg-sso-service.gca.gov.uk/contact-service',
-          configuration: 'https://prod.ppg-sso-service.gca.gov.uk/configuration-service',
-          dataMigration: 'https://prod.ppg-sso-service.gca.gov.uk/organisation-profile/datamigration',
         }
       }
 
@@ -61,7 +54,6 @@ export const environment = {
 
   listPageSize: 10,
 
-  mailDecryptKey:'conclavesimpleemailencrypt',
 
   rollbar: {
 
