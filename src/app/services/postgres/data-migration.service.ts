@@ -10,8 +10,7 @@ import { environment } from 'src/environments/environment';
   providedIn: 'root',
 })
 export class DataMigrationService {
-  public url: string = `${environment.uri.api.isApiGateWayEnabled ?
-    environment.uri.api.wrapper.apiGatewayEnabled.organisation : environment.uri.api.wrapper.apiGatewayDisabled.organisation}`;
+  public url: string = `${environment.uri.api.wrapper.apiGatewayEnabled.organisation}`;
     
   constructor(private http: HttpClient) {}
 

@@ -8,7 +8,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/services/auth/auth.service';
 import { MFAService } from 'src/app/services/auth/mfa.service';
 import { SessionStorageKey } from 'src/app/constants/constant';
-import { environment } from 'src/environments/environment';
 import { DataLayerService } from 'src/app/shared/data-layer.service';
 import { SessionService } from 'src/app/shared/session.service';
 
@@ -21,10 +20,9 @@ import { SessionService } from 'src/app/shared/session.service';
 })
 export class SendMFAResetNotificationComponent extends BaseComponent implements OnInit {
   sendError: boolean = false;
-  userName: string = '';
-  protected mailDecryptKey = environment.mailDecryptKey
+  resetToken: string = '';
   constructor(private route: ActivatedRoute, public router: Router, protected uiStore: Store<UIState>,
-    private mfaService: MFAService, private authService: AuthService,private sessionService:SessionService,
+    private mfaService: MFAService, private authService: AuthService, private sessionService: SessionService,
     protected viewportScroller: ViewportScroller, protected scrollHelper: ScrollHelper, private dataLayerService: DataLayerService) {
     super(uiStore, viewportScroller, scrollHelper);
   }
@@ -36,17 +34,21 @@ export class SendMFAResetNotificationComponent extends BaseComponent implements 
   ngOnInit() {
     this.dataLayerService.pushPageViewEvent();
     this.route.queryParams.subscribe(para => {
-      if (para.u && para.u !== '') {
-        var decryptedValue = CryptoJS.AES.decrypt(decodeURIComponent(para.u), this.mailDecryptKey);
-        var originalUsername = decryptedValue.toString(CryptoJS.enc.Utf8);
-        this.userName = originalUsername;
-        sessionStorage.setItem(SessionStorageKey.MFAResetUserName, originalUsername);
+      const incomingToken = para.token || para.u;
+      if (incomingToken && incomingToken !== '') {
+        this.resetToken = decodeURIComponent(incomingToken);
+        sessionStorage.setItem(SessionStorageKey.MFAResetUserName, this.resetToken);
       }
       else {
-        this.userName = sessionStorage.getItem(SessionStorageKey.MFAResetUserName) ?? '';
+        this.resetToken = sessionStorage.getItem(SessionStorageKey.MFAResetUserName) ?? '';
       }
 
-      this.mfaService.sendResetMFANotification(this.userName).toPromise().then(() => {
+      if (!this.resetToken) {
+        this.sendError = true;
+        return;
+      }
+
+      this.mfaService.sendResetMFANotification(this.resetToken).toPromise().then(() => {
         this.router.navigateByUrl('mfaresetnotification/success');
       }).catch((error: any) => {
         this.sendError = true;

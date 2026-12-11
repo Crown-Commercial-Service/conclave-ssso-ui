@@ -8,8 +8,6 @@ export const environment = {
   
         api: {
   
-            isApiGateWayEnabled: true,
-  
             security: 'https://pre.api.gca.gov.uk',
   
             //security: 'https://pre.api.crowncommercial.gov.uk', 
@@ -19,34 +17,13 @@ export const environment = {
             //postgres: 'https://pre.api.crowncommercial.gov.uk/core', 
   
             wrapper: {
-  
                 apiGatewayEnabled: {
-  
                     user: 'https://pre.api.gca.gov.uk/user-profile',
-  
                     organisation: 'https://pre.api.gca.gov.uk/organisation-profile',
-  
                     contact: 'https://pre.api.gca.gov.uk/contact-service',
-  
                     configuration: 'https://pre.api.gca.gov.uk/configuration-service',
-  
                     dataMigration: 'https://pre.api.gca.gov.uk/organisation-profile/datamigration',
-                },
-  
-                apiGatewayDisabled: {
-  
-                    user: 'https://pre.ppg-sso-service.gca.gov.uk/user-profile',
-  
-                    organisation: 'https://pre.ppg-sso-service.gca.gov.uk/organisation-profile',
-  
-                    contact: 'https://pre.ppg-sso-service.gca.gov.uk/contact-service',
-  
-                    configuration: 'https://pre.ppg-sso-service.gca.gov.uk/configuration-service',
-  
-                    dataMigration: 'https://pre.ppg-sso-service.gca.gov.uk/organisation-profile/datamigration',
-  
                 }
-  
             }
   
         },
@@ -78,18 +55,12 @@ export const environment = {
   
     listPageSize: 10,
   
-    mailDecryptKey:'conclavesimpleemailencrypt',
   
     rollbar: {
-  
-        key: 'ROLLBAR',
-  
+        key: '%ROLLBAR%',
         enable: true,
-  
-        security_log:false,
-      
-      environment: 'preprod-ccs-sso'
-  
+        security_log: false,
+        environment: 'preprod-ccs-sso'
     },
     
     cookies_policy: {

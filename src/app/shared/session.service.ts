@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import * as CryptoJS from 'crypto-js';
-import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -8,7 +7,6 @@ import { environment } from 'src/environments/environment';
 export class SessionService {
   private readonly shift = 3;
 
-  public secretKey = environment.mailDecryptKey;
   public hashedId : string = "";
   constructor() {}
 

@@ -53,11 +53,7 @@ describe('WrapperUserContactService', () => {
     });
 
     const req = httpMock.expectOne(
-      `${
-        environment.uri.api.isApiGateWayEnabled
-          ? environment.uri.api.wrapper.apiGatewayEnabled.contact
-          : environment.uri.api.wrapper.apiGatewayDisabled.contact
-      }/user/contacts?user-id=${encodeURIComponent(userName)}`
+      `${environment.uri.api.wrapper.apiGatewayEnabled.contact}/user/contacts?user-id=${encodeURIComponent(userName)}`
     );
     expect(req.request.method).toEqual('POST');
     req.flush(expectedResponse);
@@ -72,11 +68,7 @@ describe('WrapperUserContactService', () => {
     });
 
     const req = httpMock.expectOne(
-      `${
-        environment.uri.api.isApiGateWayEnabled
-          ? environment.uri.api.wrapper.apiGatewayEnabled.contact
-          : environment.uri.api.wrapper.apiGatewayDisabled.contact
-      }/user/contacts/${contactId}?user-id=${encodeURIComponent(userName)}`
+      `${environment.uri.api.wrapper.apiGatewayEnabled.contact}/user/contacts/${contactId}?user-id=${encodeURIComponent(userName)}`
     );
     expect(req.request.method).toEqual('DELETE');
     req.flush({});
@@ -104,11 +96,7 @@ describe('WrapperUserContactService', () => {
     });
 
     const req = httpMock.expectOne(
-      `${
-        environment.uri.api.isApiGateWayEnabled
-          ? environment.uri.api.wrapper.apiGatewayEnabled.contact
-          : environment.uri.api.wrapper.apiGatewayDisabled.contact
-      }/user/contacts?user-id=${encodeURIComponent(userName)}`
+      `${environment.uri.api.wrapper.apiGatewayEnabled.contact}/user/contacts?user-id=${encodeURIComponent(userName)}`
     );
     expect(req.request.method).toEqual('GET');
     req.flush(expectedResponse);
@@ -135,11 +123,7 @@ describe('WrapperUserContactService', () => {
     });
 
     const req = httpMock.expectOne(
-      `${
-        environment.uri.api.isApiGateWayEnabled
-          ? environment.uri.api.wrapper.apiGatewayEnabled.contact
-          : environment.uri.api.wrapper.apiGatewayDisabled.contact
-      }/user/contacts/${contactId}?user-id=${encodeURIComponent(userName)}`
+      `${environment.uri.api.wrapper.apiGatewayEnabled.contact}/user/contacts/${contactId}?user-id=${encodeURIComponent(userName)}`
     );
     expect(req.request.method).toEqual('GET');
     req.flush(expectedResponse);
@@ -164,11 +148,7 @@ describe('WrapperUserContactService', () => {
       });
 
     const req = httpMock.expectOne(
-      `${
-        environment.uri.api.isApiGateWayEnabled
-          ? environment.uri.api.wrapper.apiGatewayEnabled.contact
-          : environment.uri.api.wrapper.apiGatewayDisabled.contact
-      }/user/contacts/${contactId}?user-id=${encodeURIComponent(userName)}`
+      `${environment.uri.api.wrapper.apiGatewayEnabled.contact}/user/contacts/${contactId}?user-id=${encodeURIComponent(userName)}`
     );
     expect(req.request.method).toEqual('PUT');
     req.flush({});

@@ -9,8 +9,7 @@ import { ContactPoint, UserContactInfo, UserContactInfoList } from 'src/app/mode
     providedIn: 'root'
 })
 export class WrapperUserContactService {
-    url: string = `${environment.uri.api.isApiGateWayEnabled ?
-        environment.uri.api.wrapper.apiGatewayEnabled.contact : environment.uri.api.wrapper.apiGatewayDisabled.contact}/user/contacts`;
+    url: string = `${environment.uri.api.wrapper.apiGatewayEnabled.contact}/user/contacts`;
 
     private options = {
         headers: new HttpHeaders()
