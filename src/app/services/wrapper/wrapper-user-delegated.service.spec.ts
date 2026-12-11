@@ -14,11 +14,7 @@ describe('WrapperUserDelegatedService', () => {
   let sessionServiceMock: jasmine.SpyObj<SessionService>;
 
    const mockUsername = 'testuser';
-  const expectedUrl = `${
-    environment.uri.api.isApiGateWayEnabled
-      ? environment.uri.api.wrapper.apiGatewayEnabled.user
-      : environment.uri.api.wrapper.apiGatewayDisabled.user
-  }?user-id=${encodeURIComponent(mockUsername)}&is-delegated=true`;
+  const expectedUrl = `${environment.uri.api.wrapper.apiGatewayEnabled.user}?user-id=${encodeURIComponent(mockUsername)}&is-delegated=true`;
 
   let localStore: any = {
     user_name: 'testuser',

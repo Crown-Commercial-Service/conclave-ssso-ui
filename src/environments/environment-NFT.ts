@@ -8,8 +8,6 @@ export const environment = {
 
     api: {
 
-      isApiGateWayEnabled: true,
-
       security: 'https://nft.api.crowncommercial.gov.uk',
 
       postgres: 'https://nft.api.crowncommercial.gov.uk/dashboard-wrapper',

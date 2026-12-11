@@ -67,11 +67,7 @@ describe('WrapperBuyerBothService', () => {
         expect(data).toEqual(responseData);
       });
 
-    const url = `${
-      environment.uri.api.isApiGateWayEnabled
-        ? environment.uri.api.wrapper.apiGatewayEnabled.organisation
-        : environment.uri.api.wrapper.apiGatewayDisabled.organisation
-    }/audits?currentPage=${currentPage}&pageSize=${pageSize}&search-string=${encodeURIComponent(
+    const url = `${environment.uri.api.wrapper.apiGatewayEnabled.organisation}/audits?currentPage=${currentPage}&pageSize=${pageSize}&search-string=${encodeURIComponent(
       searchString
     )}&pending-only=true`;
     const req = httpMock.expectOne(url);
@@ -114,11 +110,7 @@ describe('WrapperBuyerBothService', () => {
         expect(data).toEqual(responseData);
       });
 
-    const url = `${
-      environment.uri.api.isApiGateWayEnabled
-        ? environment.uri.api.wrapper.apiGatewayEnabled.organisation
-        : environment.uri.api.wrapper.apiGatewayDisabled.organisation
-    }/audits?currentPage=${currentPage}&pageSize=${pageSize}&search-string=${encodeURIComponent(
+    const url = `${environment.uri.api.wrapper.apiGatewayEnabled.organisation}/audits?currentPage=${currentPage}&pageSize=${pageSize}&search-string=${encodeURIComponent(
       searchString
     )}&pending-only=false`;
     const req = httpMock.expectOne(url);
@@ -153,11 +145,7 @@ describe('WrapperBuyerBothService', () => {
         expect(data).toEqual(responseData);
       });
 
-    const url = `${
-      environment.uri.api.isApiGateWayEnabled
-        ? environment.uri.api.wrapper.apiGatewayEnabled.organisation
-        : environment.uri.api.wrapper.apiGatewayDisabled.organisation
-    }/${organisationId}/audit-events/service-role-groups?currentPage=${currentPage}&pageSize=${pageSize}`;
+    const url = `${environment.uri.api.wrapper.apiGatewayEnabled.organisation}/${organisationId}/audit-events/service-role-groups?currentPage=${currentPage}&pageSize=${pageSize}`;
     const req = httpMock.expectOne(url);
     expect(req.request.method).toBe('GET');
     req.flush(responseData);
@@ -187,11 +175,7 @@ describe('WrapperBuyerBothService', () => {
       expect(data).toEqual(responseData);
     });
 
-    const url = `${
-      environment.uri.api.isApiGateWayEnabled
-        ? environment.uri.api.wrapper.apiGatewayEnabled.organisation
-        : environment.uri.api.wrapper.apiGatewayDisabled.organisation
-    }/${organisationId}/validation/manual?status=${status}`;
+    const url = `${environment.uri.api.wrapper.apiGatewayEnabled.organisation}/${organisationId}/validation/manual?status=${status}`;
     const req = httpMock.expectOne(url);
     expect(req.request.method).toBe('PUT');
     req.flush(responseData);

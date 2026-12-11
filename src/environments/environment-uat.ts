@@ -3,7 +3,6 @@ export const environment = {
   idam_client_id: '%IDAM%',
   uri: {
     api: {
-      isApiGateWayEnabled: true,
       //security: 'https://uat-api-security.london.cloudapps.digital',
       security: 'https://uat.api.gca.gov.uk',
       //postgres: 'https://uat-api-core.london.cloudapps.digital',

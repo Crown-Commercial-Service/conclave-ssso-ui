@@ -11,14 +11,11 @@ import { environment } from 'src/environments/environment';
   providedIn: 'root'
 })
 export class WrapperUserDelegatedService {
-  private url: string = `${environment.uri.api.isApiGateWayEnabled ?
-    environment.uri.api.wrapper.apiGatewayEnabled.user : environment.uri.api.wrapper.apiGatewayDisabled.user}/delegate-user`;
+  private url: string = `${environment.uri.api.wrapper.apiGatewayEnabled.user}/delegate-user`;
 
-  private Orgurl = `${environment.uri.api.isApiGateWayEnabled ?
-    environment.uri.api.wrapper.apiGatewayEnabled.organisation : environment.uri.api.wrapper.apiGatewayDisabled.organisation}`;
+  private Orgurl = `${environment.uri.api.wrapper.apiGatewayEnabled.organisation}`;
 
-  private Usersurl = `${environment.uri.api.isApiGateWayEnabled ?
-    environment.uri.api.wrapper.apiGatewayEnabled.user : environment.uri.api.wrapper.apiGatewayDisabled.user}`
+  private Usersurl = `${environment.uri.api.wrapper.apiGatewayEnabled.user}`
 
   private options = {
     headers: new HttpHeaders()

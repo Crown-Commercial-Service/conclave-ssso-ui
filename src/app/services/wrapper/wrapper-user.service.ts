@@ -18,11 +18,7 @@ import { environment } from 'src/environments/environment';
   providedIn: 'root',
 })
 export class WrapperUserService {
-  url: string = `${
-    environment.uri.api.isApiGateWayEnabled
-      ? environment.uri.api.wrapper.apiGatewayEnabled.user
-      : environment.uri.api.wrapper.apiGatewayDisabled.user
-  }`;
+  url: string = `${environment.uri.api.wrapper.apiGatewayEnabled.user}`;
 
   private options = {
     headers: new HttpHeaders(),

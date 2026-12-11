@@ -8,8 +8,6 @@ export const environment = {
 
     api: {
 
-      isApiGateWayEnabled: true,
-
       security: 'https://api.gca.gov.uk',
 
       postgres: 'https://api.gca.gov.uk/dashboard-wrapper',

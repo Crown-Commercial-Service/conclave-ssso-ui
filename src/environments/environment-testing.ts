@@ -3,7 +3,6 @@ export const environment = {
   idam_client_id:'%IDAM%',
   uri: {
     api: {
-      isApiGateWayEnabled: true,
       security: 'https://tst.api.gca.gov.uk',
       postgres: 'https://tst.api.gca.gov.uk/dashboard-wrapper',
       cii: 'https://conclave-cii-integration-brash-shark-mk.london.cloudapps.digital',

@@ -8,8 +8,6 @@ export const environment = {
   
         api: {
   
-            isApiGateWayEnabled: true,
-  
             security: 'https://pre.api.gca.gov.uk',
   
             //security: 'https://pre.api.crowncommercial.gov.uk', 

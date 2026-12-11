@@ -72,11 +72,10 @@ export class AuthService {
 
   public getCcsServices() {
     if (this.ccsServices.length == 0) {
-      return this.httpService.get(`${environment.uri.api.isApiGateWayEnabled ?
-        environment.uri.api.wrapper.apiGatewayEnabled.configuration : environment.uri.api.wrapper.apiGatewayDisabled.configuration}/services`).pipe(
-          map(data => {
-            return data;
-          }));
+      return this.httpService.get(`${environment.uri.api.wrapper.apiGatewayEnabled.configuration}/services`).pipe(
+        map(data => {
+          return data;
+        }));
     }
     return of(this.ccsServices);
   }

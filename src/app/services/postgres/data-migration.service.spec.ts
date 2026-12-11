@@ -43,11 +43,7 @@ describe('DataMigrationService', () => {
     });
 
     const req = httpMock.expectOne(
-      `${
-        environment.uri.api.isApiGateWayEnabled
-          ? environment.uri.api.wrapper.apiGatewayEnabled.organisation
-          : environment.uri.api.wrapper.apiGatewayDisabled.organisation
-      }/migrations/upload`
+      `${environment.uri.api.wrapper.apiGatewayEnabled.organisation}/migrations/upload`
     );
     expect(req.request.method).toBe('POST');
     expect(req.request.body instanceof FormData).toBeTruthy();
@@ -68,11 +64,7 @@ describe('DataMigrationService', () => {
       });
 
     const req = httpMock.expectOne(
-      `${
-        environment.uri.api.isApiGateWayEnabled
-          ? environment.uri.api.wrapper.apiGatewayEnabled.organisation
-          : environment.uri.api.wrapper.apiGatewayDisabled.organisation
-      }/migrations/files?PageSize=${mockPageSize}&CurrentPage=${mockCurrentPage}`
+      `${environment.uri.api.wrapper.apiGatewayEnabled.organisation}/migrations/files?PageSize=${mockPageSize}&CurrentPage=${mockCurrentPage}`
     );
     expect(req.request.method).toBe('GET');
 
@@ -88,11 +80,7 @@ describe('DataMigrationService', () => {
     });
 
     const req = httpMock.expectOne(
-      `${
-        environment.uri.api.isApiGateWayEnabled
-          ? environment.uri.api.wrapper.apiGatewayEnabled.organisation
-          : environment.uri.api.wrapper.apiGatewayDisabled.organisation
-      }/migrations/status?id=${mockId}`
+      `${environment.uri.api.wrapper.apiGatewayEnabled.organisation}/migrations/status?id=${mockId}`
     );
     expect(req.request.method).toBe('GET');
 

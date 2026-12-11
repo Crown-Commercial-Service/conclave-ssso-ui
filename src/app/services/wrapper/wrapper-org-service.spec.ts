@@ -40,11 +40,7 @@ describe('WrapperOrganisationService', () => {
       expect(org).toEqual(expectedOrg);
     });
     const req = httpMock.expectOne(
-      `${
-        environment.uri.api.isApiGateWayEnabled
-          ? environment.uri.api.wrapper.apiGatewayEnabled.organisation
-          : environment.uri.api.wrapper.apiGatewayDisabled.organisation
-      }/${orgId}`
+      `${environment.uri.api.wrapper.apiGatewayEnabled.organisation}/${orgId}`
     );
     expect(req.request.method).toBe('GET');
     req.flush(expectedOrg);
@@ -72,11 +68,7 @@ describe('WrapperOrganisationService', () => {
         expect(users).toEqual(expectedUsers);
       });
     const req = httpMock.expectOne(
-      `${
-        environment.uri.api.isApiGateWayEnabled
-          ? environment.uri.api.wrapper.apiGatewayEnabled.organisation
-          : environment.uri.api.wrapper.apiGatewayDisabled.organisation
-      }/${orgId}/users?currentPage=${currentPage}&pageSize=${pageSize}&search-string=${encodeURIComponent(
+      `${environment.uri.api.wrapper.apiGatewayEnabled.organisation}/${orgId}/users?currentPage=${currentPage}&pageSize=${pageSize}&search-string=${encodeURIComponent(
         searchString
       )}&include-self=${includeSelf}`
     );
@@ -93,11 +85,7 @@ describe('WrapperOrganisationService', () => {
       expect(response).toEqual(expectedResponse);
     });
     const req = httpMock.expectOne(
-      `${
-        environment.uri.api.isApiGateWayEnabled
-          ? environment.uri.api.wrapper.apiGatewayEnabled.organisation
-          : environment.uri.api.wrapper.apiGatewayDisabled.organisation
-      }/${orgId}/${type}`
+      `${environment.uri.api.wrapper.apiGatewayEnabled.organisation}/${orgId}/${type}`
     );
     expect(req.request.method).toBe('PUT');
     req.flush(expectedResponse);
@@ -110,11 +98,7 @@ describe('WrapperOrganisationService', () => {
       expect(org).toEqual(expectedOrg);
     });
     const req = httpMock.expectOne(
-      `${
-        environment.uri.api.isApiGateWayEnabled
-          ? environment.uri.api.wrapper.apiGatewayEnabled.organisation
-          : environment.uri.api.wrapper.apiGatewayDisabled.organisation
-      }/${orgId}/validation/auto`
+      `${environment.uri.api.wrapper.apiGatewayEnabled.organisation}/${orgId}/validation/auto`
     );
     expect(req.request.method).toBe('GET');
     req.flush(expectedOrg);

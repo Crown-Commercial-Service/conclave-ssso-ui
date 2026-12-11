@@ -10,8 +10,7 @@ import { OrganisationSiteInfo, OrganisationSiteInfoList, OrganisationSiteRespons
   providedIn: 'root'
 })
 export class WrapperOrganisationSiteService {
-  url: string = `${environment.uri.api.isApiGateWayEnabled ?
-    environment.uri.api.wrapper.apiGatewayEnabled.contact : environment.uri.api.wrapper.apiGatewayDisabled.contact}/organisations`;
+  url: string = `${environment.uri.api.wrapper.apiGatewayEnabled.contact}/organisations`;
 
   constructor(private http: HttpClient) {
   }

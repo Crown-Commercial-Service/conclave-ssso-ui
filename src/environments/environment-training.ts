@@ -8,8 +8,6 @@ export const environment = {
 
     api: {
 
-      isApiGateWayEnabled: false,
-
       security: 'https://training-api-security.london.cloudapps.digital',
 
       postgres: 'https://training-api-core.london.cloudapps.digital',
@@ -29,22 +27,6 @@ export const environment = {
           configuration: 'https://training-api-wrapper.london.cloudapps.digital/configurations',
 
           dataMigration: 'https://training-api-wrapper.london.cloudapps.digital/datamigration',
-
-        },
-
-        apiGatewayDisabled: {
-
-          user: 'https://training-api-wrapper.london.cloudapps.digital/users',
-
-          organisation: 'https://training-api-wrapper.london.cloudapps.digital/organisations',
-
-          contact: 'https://training-api-wrapper.london.cloudapps.digital/contacts',
-
-          configuration: 'https://training-api-wrapper.london.cloudapps.digital/configurations',
-
-          dataMigration: 'https://training-api-wrapper.london.cloudapps.digital/datamigration',
-
-          
 
         }
 
