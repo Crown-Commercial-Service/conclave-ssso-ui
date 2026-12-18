@@ -10,11 +10,7 @@ import { environment } from 'src/environments/environment';
   providedIn: 'root'
 })
 export class WrapperBuyerBothService {
-  private org=`${environment.uri.api.isApiGateWayEnabled ?
-    environment.uri.api.wrapper.apiGatewayEnabled.organisation : environment.uri.api.wrapper.apiGatewayDisabled.organisation}`;
-  private users=`${environment.uri.api.isApiGateWayEnabled ?
-    environment.uri.api.wrapper.apiGatewayEnabled.user : environment.uri.api.wrapper.apiGatewayDisabled.user}` 
-
+  private org=`${environment.uri.api.wrapper.apiGatewayEnabled.organisation}`;
 
   constructor(private http: HttpClient) { }
 

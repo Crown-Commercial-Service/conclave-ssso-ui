@@ -11,8 +11,7 @@ import { ContactReason } from 'src/app/models/contactDetail';
 })
 export class WrapperContactService {
 
-  public url: string = `${environment.uri.api.isApiGateWayEnabled ?
-    environment.uri.api.wrapper.apiGatewayEnabled.contact : environment.uri.api.wrapper.apiGatewayDisabled.contact}`;
+  public url: string = `${environment.uri.api.wrapper.apiGatewayEnabled.contact}`;
 
   private options = {
     headers: new HttpHeaders()

@@ -53,11 +53,7 @@ describe('WrapperSiteContactService', () => {
         expect(response).toEqual(expectedResponse);
       });
 
-    const url = `${
-      environment.uri.api.isApiGateWayEnabled
-        ? environment.uri.api.wrapper.apiGatewayEnabled.contact
-        : environment.uri.api.wrapper.apiGatewayDisabled.contact
-    }/organisations/${organisationId}/sites/${siteId}/contacts/assignment`;
+    const url = `${environment.uri.api.wrapper.apiGatewayEnabled.contact}/organisations/${organisationId}/sites/${siteId}/contacts/assignment`;
     const req = httpMock.expectOne(url);
     expect(req.request.method).toBe('POST');
     req.flush(expectedResponse);
@@ -82,11 +78,7 @@ describe('WrapperSiteContactService', () => {
         expect(response).toEqual(expectedResponse);
       });
 
-    const url = `${
-      environment.uri.api.isApiGateWayEnabled
-        ? environment.uri.api.wrapper.apiGatewayEnabled.contact
-        : environment.uri.api.wrapper.apiGatewayDisabled.contact
-    }/organisations/${organisationId}/sites/${siteId}/contacts`;
+    const url = `${environment.uri.api.wrapper.apiGatewayEnabled.contact}/organisations/${organisationId}/sites/${siteId}/contacts`;
     const req = httpMock.expectOne(url);
     expect(req.request.method).toBe('POST');
     req.flush(expectedResponse);
@@ -103,11 +95,7 @@ describe('WrapperSiteContactService', () => {
         expect(response).toBeTruthy();
       });
 
-    const url = `${
-      environment.uri.api.isApiGateWayEnabled
-        ? environment.uri.api.wrapper.apiGatewayEnabled.contact
-        : environment.uri.api.wrapper.apiGatewayDisabled.contact
-    }/organisations/${organisationId}/sites/${siteId}/contacts/${contactId}`;
+    const url = `${environment.uri.api.wrapper.apiGatewayEnabled.contact}/organisations/${organisationId}/sites/${siteId}/contacts/${contactId}`;
     const req = httpMock.expectOne(url);
     expect(req.request.method).toBe('DELETE');
     req.flush({});
@@ -138,11 +126,7 @@ describe('WrapperSiteContactService', () => {
         expect(response).toEqual(expectedResponse);
       });
 
-    const url = `${
-      environment.uri.api.isApiGateWayEnabled
-        ? environment.uri.api.wrapper.apiGatewayEnabled.contact
-        : environment.uri.api.wrapper.apiGatewayDisabled.contact
-    }/organisations/${organisationId}/sites/${siteId}/contacts?contact-assigned-status=${contactAssignedStatus}`;
+    const url = `${environment.uri.api.wrapper.apiGatewayEnabled.contact}/organisations/${organisationId}/sites/${siteId}/contacts?contact-assigned-status=${contactAssignedStatus}`;
     const req = httpMock.expectOne(url);
     expect(req.request.method).toBe('GET');
     req.flush(expectedResponse);
@@ -171,11 +155,7 @@ describe('WrapperSiteContactService', () => {
         expect(response).toEqual(expectedResponse);
       });
 
-    const url = `${
-      environment.uri.api.isApiGateWayEnabled
-        ? environment.uri.api.wrapper.apiGatewayEnabled.contact
-        : environment.uri.api.wrapper.apiGatewayDisabled.contact
-    }/organisations/${organisationId}/sites/${siteId}/contacts/${contactId}`;
+    const url = `${environment.uri.api.wrapper.apiGatewayEnabled.contact}/organisations/${organisationId}/sites/${siteId}/contacts/${contactId}`;
     const req = httpMock.expectOne(url);
     expect(req.request.method).toBe('GET');
     req.flush(expectedResponse);
@@ -200,11 +180,7 @@ describe('WrapperSiteContactService', () => {
         expect(response).toBeTruthy();
       });
 
-    const url = `${
-      environment.uri.api.isApiGateWayEnabled
-        ? environment.uri.api.wrapper.apiGatewayEnabled.contact
-        : environment.uri.api.wrapper.apiGatewayDisabled.contact
-    }/organisations/${organisationId}/sites/${siteId}/contacts/${contactId}`;
+    const url = `${environment.uri.api.wrapper.apiGatewayEnabled.contact}/organisations/${organisationId}/sites/${siteId}/contacts/${contactId}`;
     const req = httpMock.expectOne(url);
     expect(req.request.method).toBe('PUT');
     req.flush({});

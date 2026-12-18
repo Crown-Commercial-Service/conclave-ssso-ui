@@ -11,8 +11,7 @@ import { OrganisationDto } from 'src/app/models/organisation';
   providedIn: 'root'
 })
 export class WrapperOrganisationService {
-  url: string = `${environment.uri.api.isApiGateWayEnabled ?
-    environment.uri.api.wrapper.apiGatewayEnabled.organisation : environment.uri.api.wrapper.apiGatewayDisabled.organisation}`;
+  url: string = `${environment.uri.api.wrapper.apiGatewayEnabled.organisation}`;
 
   constructor(private http: HttpClient) {
   }

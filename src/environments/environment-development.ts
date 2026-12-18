@@ -3,7 +3,6 @@ export const environment = {
     idam_client_id:'%IDAM%',
     uri: {
       api: {
-        isApiGateWayEnabled: true,
         security: 'https://dev.api.gca.gov.uk',
         postgres: 'https://dev.api.gca.gov.uk/aws/dashboard-wrapper',
         cii: 'https://conclave-cii-testing-talkative-oryx-hh.london.cloudapps.digital',
@@ -14,13 +13,6 @@ export const environment = {
             contact: 'https://dev.api.gca.gov.uk/aws/contact-service',
             configuration: 'https://dev.api.gca.gov.uk/aws/configuration-service',
             dataMigration: 'https://dev.api.gca.gov.uk/aws/organisation-profile/migrations',
-          },
-          apiGatewayDisabled: {
-            user: 'https://dev.ppg-sso-service.gca.gov.uk/user-profile',
-            organisation: 'https://dev.ppg-sso-service.gca.gov.uk/organisation-profile',
-            contact: 'https://dev.ppg-sso-service.gca.gov.uk/contact-service',
-            configuration: 'https://dev.ppg-sso-service.gca.gov.uk/configuration-service',
-            dataMigration: 'https://dev.ppg-sso-service.gca.gov.uk/organisation-profile/migrations',
           }
         }
       },
@@ -38,7 +30,6 @@ export const environment = {
     bulkUploadTemplateFileUrl: 'https://dev.api.gca.gov.uk/templates/DataMigrationTemplate.csv',
     usedPasswordThreshold: 5, //This value should be changed when Auth0 password history policy changed,
     listPageSize: 10,
-    mailDecryptKey:'conclavesimpleemailencrypt',
     rollbar: {
       key: '%ROLLBAR%',
       enable : true,

@@ -11,8 +11,7 @@ import { ContactAssignedStatus } from 'src/app/constants/enum';
   providedIn: 'root'
 })
 export class WrapperSiteContactService {
-  url: string = `${environment.uri.api.isApiGateWayEnabled ?
-    environment.uri.api.wrapper.apiGatewayEnabled.contact : environment.uri.api.wrapper.apiGatewayDisabled.contact}/organisations`;
+  url: string = `${environment.uri.api.wrapper.apiGatewayEnabled.contact}/organisations`;
 
   private options = {
     headers: new HttpHeaders(),

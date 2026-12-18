@@ -10,8 +10,7 @@ import { ContactAssignmentInfo, ContactPoint, OrganisationContactInfo, Organisat
   providedIn: 'root'
 })
 export class WrapperOrganisationContactService {
-  url: string = `${environment.uri.api.isApiGateWayEnabled ?
-    environment.uri.api.wrapper.apiGatewayEnabled.contact : environment.uri.api.wrapper.apiGatewayDisabled.contact}/organisations`;
+  url: string = `${environment.uri.api.wrapper.apiGatewayEnabled.contact}/organisations`;
 
   private options = {
     headers: new HttpHeaders(),

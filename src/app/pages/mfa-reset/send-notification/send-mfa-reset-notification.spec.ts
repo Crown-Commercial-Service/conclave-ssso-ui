@@ -22,8 +22,9 @@ describe('SendMFAResetNotificationComponent', () => {
   let mockStore: any;
 
   beforeEach(async () => {
+    sessionStorage.clear();
     mockActivatedRoute = {
-      queryParams: of({ u: '' }),
+      queryParams: of({ token: '', u: '' }),
     };
 
     mockRouter = {
@@ -70,6 +71,7 @@ describe('SendMFAResetNotificationComponent', () => {
     spyOn(component, 'onNavigateLinkClick');
     component.ngOnInit();
 
-    expect(component.userName).toBe('');
+    expect(component.resetToken).toBe('');
+    expect(component.sendError).toBeTrue();
   });
 });

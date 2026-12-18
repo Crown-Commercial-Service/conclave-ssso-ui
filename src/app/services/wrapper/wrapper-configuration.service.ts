@@ -13,8 +13,7 @@ import { ContryDetails } from 'src/app/models/contryDetails';
   providedIn: 'root'
 })
 export class WrapperConfigurationService {
-  public url: string = `${environment.uri.api.isApiGateWayEnabled ?
-    environment.uri.api.wrapper.apiGatewayEnabled.configuration : environment.uri.api.wrapper.apiGatewayDisabled.configuration}`;
+  public url: string = `${environment.uri.api.wrapper.apiGatewayEnabled.configuration}`;
 
   private options = {
     headers: new HttpHeaders()

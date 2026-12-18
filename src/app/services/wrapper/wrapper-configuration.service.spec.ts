@@ -39,11 +39,7 @@ describe('WrapperConfigurationService', () => {
     });
 
     const req = httpMock.expectOne(
-      `${
-        environment.uri.api.isApiGateWayEnabled
-          ? environment.uri.api.wrapper.apiGatewayEnabled.configuration
-          : environment.uri.api.wrapper.apiGatewayDisabled.configuration
-      }/identity-providers`
+      `${environment.uri.api.wrapper.apiGatewayEnabled.configuration}/identity-providers`
     );
     expect(req.request.method).toBe('GET');
     req.flush(dummyIdentityProviders);
@@ -57,11 +53,7 @@ describe('WrapperConfigurationService', () => {
     });
 
     const req = httpMock.expectOne(
-      `${
-        environment.uri.api.isApiGateWayEnabled
-          ? environment.uri.api.wrapper.apiGatewayEnabled.configuration
-          : environment.uri.api.wrapper.apiGatewayDisabled.configuration
-      }/service-role-groups`
+      `${environment.uri.api.wrapper.apiGatewayEnabled.configuration}/service-role-groups`
     );
     expect(req.request.method).toBe('GET');
     req.flush(dummyRoles);
@@ -86,11 +78,7 @@ describe('WrapperConfigurationService', () => {
     });
 
     const req = httpMock.expectOne(
-      `${
-        environment.uri.api.isApiGateWayEnabled
-          ? environment.uri.api.wrapper.apiGatewayEnabled.configuration
-          : environment.uri.api.wrapper.apiGatewayDisabled.configuration
-      }/country-details`
+      `${environment.uri.api.wrapper.apiGatewayEnabled.configuration}/country-details`
     );
     expect(req.request.method).toBe('GET');
     req.flush(dummyCountryDetails);

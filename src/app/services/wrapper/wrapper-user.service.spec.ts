@@ -47,11 +47,7 @@ describe('WrapperUserService', () => {
       expect(data).toBeTruthy();
     });
 
-    const url = `${
-      environment.uri.api.isApiGateWayEnabled
-        ? environment.uri.api.wrapper.apiGatewayEnabled.user
-        : environment.uri.api.wrapper.apiGatewayDisabled.user
-    }/v1`;
+    const url = `${environment.uri.api.wrapper.apiGatewayEnabled.user}/v1`;
     const req = httpMock.expectOne(url);
     expect(req.request.method).toBe('POST');
     req.flush({});

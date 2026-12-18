@@ -12,11 +12,9 @@ import { UserListResponse } from 'src/app/models/user';
   providedIn: 'root'
 })
 export class WrapperOrganisationGroupService {
-  public url: string = `${environment.uri.api.isApiGateWayEnabled ?
-    environment.uri.api.wrapper.apiGatewayEnabled.organisation : environment.uri.api.wrapper.apiGatewayDisabled.organisation}`;
+  public url: string = `${environment.uri.api.wrapper.apiGatewayEnabled.organisation}`;
 
-  public configURl: string = `${environment.uri.api.isApiGateWayEnabled ?
-    environment.uri.api.wrapper.apiGatewayEnabled.configuration : environment.uri.api.wrapper.apiGatewayDisabled.configuration}`;
+  public configURl: string = `${environment.uri.api.wrapper.apiGatewayEnabled.configuration}`;
   constructor(private http: HttpClient) {
   }
 

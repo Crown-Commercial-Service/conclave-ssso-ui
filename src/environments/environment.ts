@@ -3,7 +3,6 @@ export const environment = {
   idam_client_id: '',
   uri: {
     api: {
-      isApiGateWayEnabled: false,
       security: 'https://localhost:44352',
       postgres: 'https://localhost:5000/dashboard-wrapper',
       wrapper: {
@@ -12,12 +11,7 @@ export const environment = {
           organisation: 'https://localhost:7021/organisation-profiles',
           contact: 'http://localhost:11674/contact-service',
           configuration: 'https://localhost:7022/configuration-service',
-        },
-        apiGatewayDisabled: {
-          user: 'https://localhost:5014/users',
-          organisation: 'https://localhost:7021/organisations',
-          contact: 'http://localhost:11674/contact-service',
-          configuration: 'https://localhost:7022/configuration-service',
+          dataMigration: 'https://localhost:7021/organisation-profile/datamigration'
         }
       }
     },
@@ -35,7 +29,6 @@ export const environment = {
   bulkUploadMaxFileSizeInBytes: 1048576,//default value
   usedPasswordThreshold: 5, //This value should be changed when Auth0 password history policy changed,
   listPageSize: 10,
-  mailDecryptKey: '',
   rollbar: {
     key: '',
     enable: true,

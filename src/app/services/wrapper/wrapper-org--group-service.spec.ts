@@ -56,11 +56,7 @@ describe('WrapperOrganisationGroupService', () => {
         expect(result).toEqual(expectedResult);
       });
 
-    const url = `${
-      environment.uri.api.isApiGateWayEnabled
-        ? environment.uri.api.wrapper.apiGatewayEnabled.organisation
-        : environment.uri.api.wrapper.apiGatewayDisabled.organisation
-    }/${organisationId}/groups`;
+    const url = `${environment.uri.api.wrapper.apiGatewayEnabled.organisation}/${organisationId}/groups`;
     const req = httpMock.expectOne(url);
     expect(req.request.method).toBe('POST');
     req.flush(expectedResult);
